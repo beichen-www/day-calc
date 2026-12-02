@@ -1,36 +1,34 @@
-window.onload = function () {
+document.addEventListener("DOMContentLoaded", function () {
   // 设置默认日期为今天
-  document.addEventListener("DOMContentLoaded", function () {
-    // 获取今天的日期
-    const today = new Date();
-    const formattedToday = formatDate(today);
-    document.getElementById("endDate").value = formattedToday;
+  // 获取今天的日期
+  const today = new Date();
+  const formattedToday = formatDate(today);
+  document.getElementById("endDate").value = formattedToday;
 
-    // 初始化计算
-    calculateDaysDifference();
+  // 初始化计算
+  calculateDaysDifference();
 
-    // 添加按钮点击事件
-    document
-      .getElementById("calculateBtn")
-      .addEventListener("click", calculateDaysDifference);
+  // 添加按钮点击事件
+  document
+    .getElementById("calculateBtn")
+    .addEventListener("click", calculateDaysDifference);
 
-    // 为日期输入框添加回车键触发计算
-    document
-      .getElementById("startDate")
-      .addEventListener("keypress", function (e) {
-        if (e.key === "Enter") {
-          calculateDaysDifference();
-        }
-      });
+  // 为日期输入框添加回车键触发计算
+  document
+    .getElementById("startDate")
+    .addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        calculateDaysDifference();
+      }
+    });
 
-    document
-      .getElementById("endDate")
-      .addEventListener("keypress", function (e) {
-        if (e.key === "Enter") {
-          calculateDaysDifference();
-        }
-      });
-  });
+  document
+    .getElementById("endDate")
+    .addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        calculateDaysDifference();
+      }
+    });
 
   // 格式化日期为 YYYY-MM-DD
   function formatDate(date) {
@@ -112,4 +110,4 @@ window.onload = function () {
       resultElement.classList.remove("animate-pulse");
     }, 1000);
   }
-};
+});
